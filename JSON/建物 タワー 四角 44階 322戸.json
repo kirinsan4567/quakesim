@@ -1,0 +1,21 @@
+{
+  "app": "quake-tower-sim",
+  "kind": "building",
+  "version": 1,
+  "name": "タワー 四角",
+  "building": {
+    "type": "tower",
+    "floors": 44,
+    "units": 322,
+    "lowFloors": 3,
+    "lowCeilingM": 4,
+    "homeCeilingM": 2.7,
+    "slabM": 0.984,
+    "structure": "RC",
+    "seismic": "iso",
+    "frame": "rigid",
+    "roomFloor": 39,
+    "cornerRoom": true,
+    "heightM": 166
+  }
+}
