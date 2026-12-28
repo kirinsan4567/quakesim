@@ -57,9 +57,17 @@ h1 small{font-size:11px;font-weight:500;color:var(--sub)}
 #pip span{display:block;white-space:nowrap;padding:2px 7px 3px;font-size:11px;line-height:1.3;color:#d5dbe4;background:#0c1017}
 body.video #pip{top:12px;right:12px}
 @media(max-width:820px){#pip{width:33%;top:42px;right:6px;border-radius:6px}#pip span{font-size:9px;padding:1px 5px 2px}#pr.max #pip{top:8px;right:8px;width:38%}}
+.lead{display:grid;grid-template-columns:auto auto;column-gap:9px;align-items:center}.lead h1{grid-column:1}.lead #play{grid-column:1}
+#lang{grid-column:2;grid-row:1/3;display:grid;gap:5px;align-self:center}
+#lang button{width:44px;height:31px;padding:3px;border:2px solid transparent;border-radius:7px;background:none;cursor:pointer;opacity:.5;touch-action:manipulation}
+#lang button.on{border-color:#5aa9ff;opacity:1}#lang button:hover{opacity:1}
+#lang svg{display:block;width:100%;height:100%;border-radius:3px;pointer-events:none}
+body.video #lang{display:none}
+@media(max-width:820px){.lead{column-gap:7px}#lang button{width:40px;height:29px}body.pop #lang{display:none}}
+@media(max-width:820px){.cond{flex-basis:38%;min-width:38%}}@media(max-width:374px){.lead h1{font-size:13px}#lang button{width:36px}#ttl{font-size:11px}}
 </style></head>
 <body><div id="app">
-<header><div class="lead"><h1>地震シミュレーター <small>v1.6</small></h1><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pli" fill="currentColor" d="M5 2.5v19l16-9.5z"/></svg><span id="plt">再生</span></button></div><div class="cond"><small>設定条件</small><div id="ttl"></div></div><div class="sp"></div>
+<header><div class="lead"><h1>地震シミュレーター <small>v1.2</small></h1><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pli" fill="currentColor" d="M5 2.5v19l16-9.5z"/></svg><span id="plt">再生</span></button><div id="lang" role="group" aria-label="Language / 言語"><button data-v="ja" aria-label="日本語" title="日本語"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></button><button data-v="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#b22234" d="M0 0.000h30v1.538H0z"/><path fill="#b22234" d="M0 3.077h30v1.538H0z"/><path fill="#b22234" d="M0 6.154h30v1.538H0z"/><path fill="#b22234" d="M0 9.231h30v1.538H0z"/><path fill="#b22234" d="M0 12.308h30v1.538H0z"/><path fill="#b22234" d="M0 15.385h30v1.538H0z"/><path fill="#b22234" d="M0 18.462h30v1.538H0z"/><path fill="#3c3b6e" d="M0 0h12v10.77H0z"/><g fill="#fff"><circle cx="1.50" cy="1.60" r=".55"/><circle cx="3.75" cy="1.60" r=".55"/><circle cx="6.00" cy="1.60" r=".55"/><circle cx="8.25" cy="1.60" r=".55"/><circle cx="10.50" cy="1.60" r=".55"/><circle cx="1.50" cy="3.50" r=".55"/><circle cx="3.75" cy="3.50" r=".55"/><circle cx="6.00" cy="3.50" r=".55"/><circle cx="8.25" cy="3.50" r=".55"/><circle cx="10.50" cy="3.50" r=".55"/><circle cx="1.50" cy="5.40" r=".55"/><circle cx="3.75" cy="5.40" r=".55"/><circle cx="6.00" cy="5.40" r=".55"/><circle cx="8.25" cy="5.40" r=".55"/><circle cx="10.50" cy="5.40" r=".55"/><circle cx="1.50" cy="7.30" r=".55"/><circle cx="3.75" cy="7.30" r=".55"/><circle cx="6.00" cy="7.30" r=".55"/><circle cx="8.25" cy="7.30" r=".55"/><circle cx="10.50" cy="7.30" r=".55"/><circle cx="1.50" cy="9.20" r=".55"/><circle cx="3.75" cy="9.20" r=".55"/><circle cx="6.00" cy="9.20" r=".55"/><circle cx="8.25" cy="9.20" r=".55"/><circle cx="10.50" cy="9.20" r=".55"/></g></svg></button></div></div><div class="cond"><small>設定条件</small><div id="ttl"></div></div><div class="sp"></div>
 <div class="res"><div><small>震度（計算）</small><b id="rI"></b></div><div><small>長周期階級</small><b id="rL"></b></div><div><small>揺れ幅（片側）</small><b id="rF"></b></div><div><small>揺れの激しさ</small><b id="rG"></b></div><div id="isoR"><small>免震層のずれ</small><b id="rO"></b></div></div>
 <div id="vclock"></div><div class="hb"><button class="btn" id="vid">動画モード</button><button class="btn" id="info">計算について</button></div><button class="btn" id="vx">戻る（Esc）</button></header>
 <main>
@@ -84,7 +92,7 @@ body.video #pip{top:12px;right:12px}
 </main>
 <footer><button class="btn" id="rst">最初から</button><button class="btn" id="snd" aria-pressed="true">音 オン</button><div id="tm"></div><input type="range" id="seek" min="0" max="1000" step="1" aria-label="時間"><div id="spn"></div><div class="seg" id="spd"><button data-v="0">自動</button><button data-v="1">1倍</button><button data-v="2">2倍</button><button data-v="4">4倍</button><button data-v="8">8倍</button></div><a id="cr" href="https://x.com/kirinsan4567" target="_blank" rel="noopener">Copyright kirin (𝕏 @kirinsan4567) 2026</a></footer>
 </div><div id="back"></div><button class="btn" id="close">閉じる</button>
-<dialog id="dlg"><b>この計算について（v1.6）</b>
+<dialog id="dlg"><b>この計算について（v1.2）</b>
 <p>揺れ方の違いを見るための簡易計算。実在の建物の揺れや安全性は判定できない。地震の予測でもない。</p>
 <h3>計算のしかた</h3><ul>
 <li>波の速さはP波 秒速7km、S波 秒速4km（気象庁の一般向け資料）。どこでも同じ速さとしている。</li>
@@ -119,4 +127,4 @@ body.video #pip{top:12px;right:12px}
 <li><a href="https://www.pref.osaka.lg.jp/documents/27416/110809fukuwamemo.doc" target="_blank" rel="noopener">大阪府咲洲庁舎の揺れ（大阪府の資料）</a></li><li><a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/shikumi/shousai.html" target="_blank" rel="noopener">緊急地震速報の条件（気象庁）</a>、<a href="https://www.jma.go.jp/jma/kishou/know/jishin/eew/kunren/kit1.html" target="_blank" rel="noopener">訓練動画の注意（気象庁）</a></li>
 <li><a href="https://www.data.jma.go.jp/eqev/data/1923_09_01_kantoujishin/gaiyo.html" target="_blank" rel="noopener">関東大震災の震源と震度（気象庁）</a>、<a href="https://www.bousai.go.jp/jishin/syuto/taisaku_wg/pdf/syuto_wg_report.pdf" target="_blank" rel="noopener">首都直下地震の想定（内閣府・2013年）</a></li><li>3D表示：three.js（MITライセンス）</li><li>人物：<a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>（MIT License, Copyright (c) Microsoft Corporation）。靴の色と動きを変更。犬は自作</li><li>家具の3Dデータ（色と大きさを変更して使用）：<a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noopener">glTF Sample Assets</a>。ソファ「GlamVelvetSofa」Eric Chadwick / Wayfair, LLC（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>）、いす「SheenChair」同（CC0）、植物「DiffuseTransmissionPlant」Rico Cilliers（CC0）、質感 Eric Chadwick / Darmstadt Graphics Group GmbH（CC BY 4.0）</li></ul>
 <p class="note">Copyright kirin (𝕏 <a href="https://x.com/kirinsan4567" target="_blank" rel="noopener">@kirinsan4567</a>) 2026</p><p><button class="btn" id="dx">閉じる</button></p></dialog>
-<script type="module" src="assets/app-bd8500dd.js"></script></body></html>
+<script type="module" src="assets/app-f3557c41.js"></script></body></html>
